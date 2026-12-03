@@ -8,7 +8,7 @@ Sachet helps people recognise phone and online scams and know exactly how to res
 
 No sign-up. No real phone calls. No stored data.
 
-![Sachet Lesson Library Shelf]()
+![Sachet Lesson Library Shelf](https://github.com/oggy2407/Sachet-/blob/main/photo/open.png)
 
 ---
 
@@ -27,12 +27,12 @@ Two connected experiences:
 - Each lesson explains how the scam works, its red flags, and **what to do**.
 - **TRY** plays a short voice call for that lesson: it rings, you answer, the caller speaks, and you choose how to reply. Give in and you see **YOU GOT SCAMMED** and exactly what you handed over. Refuse, verify or hang up and you see **YOU STAYED SAFE**. Either way you get that lesson's advice.
 
-![Lesson Overview Example](./Screenshot%202026-12-03%20185156.png)
+![Lesson Overview Example](https://github.com/oggy2407/Sachet-/blob/main/photo/lesson.png)
 
 ### Practice Simulator
 - Experience interactive voice calls simulating scam scenarios directly in the browser to build practical resistance against scam pressure.
 
-![Practice Call Screen]([./Screenshot%202026-12-03%20185215.png](https://github.com/oggy2407/Sachet-/blob/main/photo/caller.png))
+![Practice Call Screen](https://github.com/oggy2407/Sachet-/blob/main/photo/caller.png)
 
 ---
 
@@ -106,8 +106,6 @@ Then open `http://localhost:8000/lessons.html` or `http://localhost:8000/`.
 ---
 
 ## Extending it
-
-- **New simulator scenario:** add an entry to the `SCN` registry in `index.html` and its scripted lines. Only Fake Bank KYC is wired today.
 - **New lesson:** add an entry to each of the `LS`, `DS`, `TK` and `TG` arrays in `lessons.html` (title, description, caller lines, and the give-in / safe replies), add its icon, and update `N` (and `TOT`, which is `3 x N`).
 
 ---
