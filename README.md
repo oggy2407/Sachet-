@@ -8,7 +8,7 @@ Sachet helps people recognise phone and online scams and know exactly how to res
 
 No sign-up. No real phone calls. No stored data.
 
-![Sachet Lesson Library Shelf](./Screenshot%202026-12-03%20185116.jpg)
+![Sachet Lesson Library Shelf]()
 
 ---
 
@@ -32,7 +32,7 @@ Two connected experiences:
 ### Practice Simulator
 - Experience interactive voice calls simulating scam scenarios directly in the browser to build practical resistance against scam pressure.
 
-![Practice Call Screen](./Screenshot%202026-12-03%20185215.png)
+![Practice Call Screen]([./Screenshot%202026-12-03%20185215.png](https://github.com/oggy2407/Sachet-/blob/main/photo/caller.png))
 
 ---
 
