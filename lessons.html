@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ECE8E0">
+<title>Sachet – Lesson Library</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;800&family=Newsreader:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+:root{color-scheme:light;--paper:#ECE8E0;--sheet:#F3F0EA;--ink:#141414;--muted:#6D6A63;--cobalt:#1F3FB0;--rule:rgba(20,20,20,.9);--ease:cubic-bezier(.2,.8,.2,1);--H:min(48vh,34vw);--cy:41%;--ws:calc(var(--H)*.169);--d:calc(var(--H)*.5267);--sf:'Inter Tight',system-ui,sans-serif}
+@media(max-width:767px){:root{--H:min(60vw,38svh);--cy:43%}}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:#ECE8E0;color:var(--ink);font-family:var(--sf);overflow:hidden;user-select:none;-webkit-font-smoothing:antialiased}
+
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--cobalt);outline-offset:3px}
+.grain{position:fixed;inset:0;z-index:40;pointer-events:none;mix-blend-mode:multiply;opacity:.6;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .42 0 0 0 0 .38 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E")}
+.lbl{font:600 10.5px/1 var(--sf);letter-spacing:.14em;text-transform:uppercase}
+.box{display:inline-flex;align-items:center;min-height:30px;padding:0 10px;border:1px solid var(--rule)}
+header{position:fixed;left:0;right:0;top:0;z-index:30;height:calc(76px + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) 36px 0;display:flex;align-items:center;justify-content:center;color:var(--cobalt)}
+.l,.r{display:flex;align-items:center;gap:16px}.r{gap:30px}.ln{width:40px;height:1px;background:var(--cobalt)}
+.lg{display:inline-flex;border:1px solid var(--cobalt)}.lg button{min-height:34px;min-width:44px;padding:0 12px;font:600 12px var(--sf);color:var(--cobalt)}.lg button[aria-pressed=true]{background:var(--cobalt);color:#fff}
+.kj{position:fixed;z-index:1;pointer-events:none;font:800 min(15vh,9.5vw)/1.05 var(--sf);letter-spacing:.02em;color:transparent;-webkit-background-clip:text;background-clip:text;background-image:radial-gradient(circle at 50% 50%,rgba(64,82,138,.55) 0 36%,transparent 40%),linear-gradient(rgba(110,122,160,.26),rgba(110,122,160,.26));background-size:3px 3px,auto}
+.kj.a{left:2.4vw;top:13vh}.kj.b{right:2.4vw;top:9vh}
+#fl{position:fixed;z-index:2;left:50%;transform:translateX(-50%);top:calc(var(--cy) + var(--H)*.47);width:min(96vw,calc(var(--H)*3.6));height:calc(var(--H)*.26);background:radial-gradient(50% 50% at 50% 40%,rgba(40,32,20,.30),rgba(40,32,20,.10) 55%,transparent 72%);pointer-events:none}
+#shelf{position:fixed;left:0;right:0;top:calc(var(--cy) - var(--H)/2 - 50px);height:calc(var(--H) + 100px);perspective:1400px;perspective-origin:50% 50%;z-index:10;touch-action:pan-y}
+#stage{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
+.t{position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d}
+.sp,.cv{position:absolute;top:calc(var(--H)*-.5);height:var(--H);-webkit-backface-visibility:hidden;backface-visibility:hidden;border-radius:2px}
+.sp{display:none;width:var(--ws);left:calc(var(--ws)*-.5);transform:translateZ(calc(var(--d)*.5))}
+.cv{width:var(--d);left:calc(var(--d)*-.5);transform:rotateY(90deg) translateZ(calc(var(--ws)*.5));box-shadow:0 34px 60px -30px rgba(20,16,10,.6)}
+.sp::after,.cv::after{content:"";position:absolute;inset:0;background:#000;opacity:var(--sh,0);pointer-events:none}
+.sp svg,.cv svg{width:100%;height:100%;display:block}
+.sf{font-family:'Newsreader',serif;font-weight:700;letter-spacing:-.02em}
+.sm{font:600 22px var(--sf);letter-spacing:.14em}
+#play{position:fixed;z-index:12;width:42px;height:42px;border:1px solid var(--cobalt);border-radius:50%;background:rgba(236,232,224,.8);display:grid;place-items:center;transform:scale(0)}
+#play i{border-left:12px solid var(--cobalt);border-top:7px solid transparent;border-bottom:7px solid transparent;margin-left:3px}
+.cap{position:fixed;z-index:12;left:50%;transform:translateX(-50%);top:calc(var(--cy) + var(--H)*.56 + 3vh);display:grid;gap:10px;justify-items:center;width:min(80vw,640px);text-align:center}
+.mk{display:grid;overflow:hidden;width:100%}.mk>span{grid-area:1/1;display:block}
+.m1{color:var(--cobalt);font:600 clamp(24px,2.9vw,40px)/1.2 var(--sf);letter-spacing:-.015em}
+.m2{display:none;color:var(--cobalt);font:600 9.5px/1.4 var(--sf);letter-spacing:.24em;text-transform:uppercase}
+.m3{font:500 10.5px/1.4 var(--sf);letter-spacing:.08em}.rl{width:18px;height:1px;background:var(--cobalt)}
+.ar{position:fixed;z-index:13;width:44px;height:44px;display:grid;place-items:center;color:var(--cobalt);top:calc(var(--cy) + var(--H)*.56 + 3vh + 3px)}
+#pv{left:calc(50% - min(19vw,250px) - 22px)}#nx{left:calc(50% + min(19vw,250px) - 22px)}
+#tl{position:fixed;z-index:12;left:36px;right:36px;bottom:calc(64px + env(safe-area-inset-bottom,0px));height:40px;color:var(--cobalt)}
+#tl::before{content:"";position:absolute;left:0;right:0;top:12px;height:1px;background:var(--cobalt);opacity:.75}
+.tk{position:absolute;top:12px;width:1px;height:13px;background:var(--cobalt);opacity:.75}
+.yl{position:absolute;top:27px;transform:translateX(-50%);font:500 9.5px var(--sf)}
+#dot{position:absolute;top:8px;left:0;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:var(--cobalt)}
+footer{position:fixed;z-index:12;left:36px;right:36px;bottom:calc(24px + env(safe-area-inset-bottom,0px));display:flex;justify-content:space-between;gap:12px;color:var(--cobalt)}footer a{margin-left:12px}
+#cur{position:fixed;left:0;top:0;width:58px;height:58px;z-index:100;pointer-events:none;display:none}
+
+#cur .rg{position:absolute;inset:0;border:1.5px solid var(--ink);border-radius:50%;transition:transform .5s var(--ease),background .4s,border-color .4s}
+#cur .dt{position:absolute;left:26px;top:26px;width:6px;height:6px;border-radius:50%;background:var(--ink);transition:opacity .4s}
+#cur span{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#fff;font:600 10px/1.25 var(--sf);opacity:0;transform:scale(.6);transition:.45s var(--ease)}
+#cur.open .rg{transform:scale(1.75);background:var(--cobalt);border-color:var(--cobalt)}#cur.open span{opacity:1;transform:none}#cur.open .dt{opacity:0}
+#cur.spine .rg{transform:scale(.72)}#cur.btn .rg{transform:scale(.55)}#cur.btn .dt{opacity:0}
+#det{position:fixed;inset:0;z-index:60;background:var(--sheet)}#det[hidden]{display:none}.dl>.m:first-child{display:none}
+#cls{position:absolute;left:36px;top:calc(28px + env(safe-area-inset-top,0px));z-index:2;color:var(--ink)}
+#dbr{position:absolute;right:36px;top:calc(34px + env(safe-area-inset-top,0px));color:var(--cobalt);z-index:2}
+.dg{height:100%;display:grid;grid-template-columns:1fr 1fr;gap:4vw;padding:110px 6vw 56px 7vw;align-items:center}
+.dl{max-width:520px;display:grid;gap:18px}.m{overflow:hidden}
+.dl h2{margin:0;font:600 clamp(44px,5.2vw,80px)/1.05 var(--sf);letter-spacing:-.03em;color:var(--cobalt)}
+.meta{margin:0;color:var(--muted)}.syn{margin:0;font:400 17px/1.5 'Newsreader',Georgia,serif;max-width:42ch}
+.cr{margin:0;padding-left:12px;border-left:2px solid var(--cobalt);font:400 15px/1.5 'Newsreader',serif;max-width:42ch}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--cobalt);color:var(--cobalt)}
+.dr{display:grid;place-items:center;height:100%;min-height:0}#pst{height:min(100%,78vh);width:auto;max-width:100%;filter:drop-shadow(0 30px 40px rgba(20,16,10,.25))}
+#task{position:fixed;inset:0;z-index:70;background:rgba(236,232,224,.96);display:grid;place-items:center}#task[hidden]{display:none}
+.tk2{width:min(480px,100%);height:min(800px,100%);display:flex;flex-direction:column;background:var(--sheet);color:var(--ink);border:1px solid rgba(20,20,20,.14);border-radius:20px;overflow:hidden;box-shadow:0 30px 80px -20px rgba(20,16,10,.35)}
+.ts{background:var(--cobalt);color:#fff;font:600 10.5px/1.4 var(--sf);letter-spacing:.06em;padding:8px 12px;text-align:center;flex:none}
+.cl{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;padding:12px 16px;gap:5px;text-align:center}
+.cid{font:600 10.5px var(--sf);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}.mu{color:var(--muted);font-size:13px;margin:0}
+.av2{position:relative;width:76px;height:76px;margin:4px 0;flex:none}.av2 b{position:absolute;inset:0;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font:600 30px var(--sf)}
+.av2 i{position:absolute;inset:0;border-radius:50%;border:2px solid rgba(31,63,176,.45);opacity:0}.spk .av2 i,.rn .av2 i{animation:ringp 2s ease-out infinite}.spk .av2 i+i,.rn .av2 i+i{animation-delay:1s}
+@keyframes ringp{0%{transform:scale(1);opacity:.5}100%{transform:scale(1.9);opacity:0}}
+.rn .av2 b{animation:shk .45s ease-in-out infinite alternate}@keyframes shk{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+.tm{font:500 18px 'JetBrains Mono',ui-monospace,monospace;color:var(--cobalt)}
+.tw{display:flex;gap:3px;height:26px;align-items:center}.tw i{width:3px;height:26px;border-radius:2px;background:rgba(20,20,20,.22);transform:scaleY(.15)}
+.tw.on i{background:var(--cobalt);animation:wv .9s ease-in-out infinite}.tw i:nth-child(3n){animation-delay:.2s}.tw i:nth-child(3n+1){animation-delay:.45s}
+@keyframes wv{0%,100%{transform:scaleY(.2)}50%{transform:scaleY(1)}}
+.cap2{flex:1;min-height:0;overflow:auto;margin:4px 0;font:400 19px/1.5 'Newsreader',Georgia,serif;display:flex;align-items:center;justify-content:center;padding:0 4px;user-select:text}
+.you{font:500 12px var(--sf);color:var(--cobalt);min-height:16px}
+.chs{width:100%;display:grid;gap:8px}
+.chs button{width:100%;text-align:left;min-height:48px;padding:10px 14px;border-radius:10px;border:1px solid rgba(20,20,20,.4);background:transparent;color:var(--ink);font:500 15px/1.35 var(--sf);transition:background .2s,border-color .2s}.chs button:hover{background:rgba(31,63,176,.07);border-color:var(--cobalt)}
+.hg{flex:none;width:56px;height:56px;border-radius:50%;background:#D2452B;display:grid;place-items:center;margin-top:2px;color:#fff;border:0}
+.res{flex:1;display:grid;align-content:center;justify-items:center;gap:14px;padding:28px;text-align:center;overflow:auto}.res p{margin:0}.res h3{font:800 34px/1.1 var(--sf);margin:0}.res.bad h3{color:#C0261B}.res.ok h3{color:var(--cobalt)}
+.res .cr{text-align:left;color:var(--ink)}
+.tr{min-width:46px;height:46px;display:grid;place-items:center;color:#fff;font:600 16px var(--sf)}.tr.wd{border-radius:999px;padding:0 22px;border:0}
+@media(max-width:767px){.tk2{border-radius:0;height:100%;border:0}}
+@media(prefers-reduced-motion:reduce){.tw.on i,.rn .av2 b,.spk .av2 i,.rn .av2 i{animation:none}.tw.on i{transform:scaleY(.6)}}
+@media(pointer:coarse){.box{min-height:44px}}
+@media(max-width:767px){header{padding:env(safe-area-inset-top,0px) 16px 0;height:calc(60px + env(safe-area-inset-top,0px))}.nv{display:none}.r{gap:0}
+.kj{font-size:18vw;opacity:.8}.kj.a{left:4vw;top:11vh}.kj.b{right:4vw;top:21vh}.m1{font-size:27px}
+.ar{top:auto;bottom:calc(118px + env(safe-area-inset-bottom,0px))}#pv{left:6px}#nx{left:auto;right:6px}
+#tl{left:16px;right:16px;bottom:calc(54px + env(safe-area-inset-bottom,0px))}footer{left:16px;right:16px;flex-direction:column;gap:4px;font-size:9px}footer a{margin:0 12px 0 0}
+#det{overflow:auto}#cls{left:16px}#dbr{display:none}.dg{height:auto;min-height:100%;grid-template-columns:1fr;padding:84px 20px 40px;gap:24px}.dr{order:-1;height:46svh}#pst{height:46svh}.dl h2{font-size:42px}}
+@media(prefers-reduced-motion:reduce){*{transition-duration:1ms!important}}
+html{-webkit-text-size-adjust:100%}body{overscroll-behavior:none}button{-webkit-tap-highlight-color:transparent}
+@media(max-width:767px){
+.cap{width:min(72vw,640px)}.m1{font-size:24px}
+.ar{bottom:calc(150px + env(safe-area-inset-bottom,0px))}
+#tl{bottom:calc(86px + env(safe-area-inset-bottom,0px))}
+#cls{position:fixed;z-index:3;top:calc(14px + env(safe-area-inset-top,0px));background:var(--sheet)}
+.tk2{max-height:100dvh;padding-bottom:env(safe-area-inset-bottom,0px)}.ts{padding-top:calc(8px + env(safe-area-inset-top,0px))}
+.cl{overflow-y:auto;padding:8px 12px;gap:4px}
+.av2{width:56px;height:56px;margin:0}.av2 b{font-size:24px}.tw,.tw i{height:20px}
+.cap2{font-size:17px;min-height:64px}.chs button{min-height:44px;padding:8px 12px;font-size:14px}.hg{width:48px;height:48px}
+.res{padding:20px}.res h3{font-size:28px}}
+@media(max-width:767px) and (max-height:620px){.cl>.cid:first-child{display:none}}
+@supports not (height:1svh){@media(max-width:767px){:root{--H:min(60vw,38vh)}}}
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="wear" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".22"/><stop offset=".12" stop-color="#000" stop-opacity="0"/><stop offset=".88" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></linearGradient></defs></svg>
+<div class="grain"></div>
+<header><div class="l"><a class="lbl" href="#" id="brand"></a><i class="ln"></i><span class="lbl" id="sub"></span></div>
+</header>
+<div class="kj a" id="k0"></div><div class="kj b" id="k1"></div><div id="fl"></div>
+<section id="shelf" aria-label="Lessons"><div id="stage"></div></section>
+<button id="play" aria-label="Open lesson"><i></i></button>
+<div class="cap" aria-live="polite"><div class="mk m1"></div><div class="mk m2"></div><i class="rl"></i><div class="mk m3"></div></div>
+<button class="ar" id="pv" aria-label="Previous lesson"><svg width="24" height="12" viewBox="0 0 24 12" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M6 1L1 6l5 5M1 6h23"/></svg></button>
+<button class="ar" id="nx" aria-label="Next lesson"><svg width="24" height="12" viewBox="0 0 24 12" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M18 1l5 5-5 5M23 6H0"/></svg></button>
+<div id="tl" role="presentation"><i id="dot"></i></div>
+<footer class="lbl"><span id="f0"></span><span><a href="https://cybercrime.gov.in" target="_blank" rel="noopener">cybercrime.gov.in</a></span></footer>
+<div id="cur"><i class="rg"></i><i class="dt"></i><span>OPEN</span></div>
+<div id="pb" style="position:fixed;visibility:hidden;width:1px;height:var(--H)"></div>
+<div id="det" role="dialog" aria-modal="true" aria-labelledby="dh" hidden>
+<button id="cls" class="box lbl"></button><div id="dbr" class="lbl"></div>
+<div class="dg"><div class="dl"><div class="m"><span class="lbl" id="d0" style="color:var(--cobalt)"></span></div><div class="m"><h2 id="dh"></h2></div><div class="m"><p class="meta lbl" id="d2"></p></div><div class="m"><p class="syn" id="d3"></p></div><div class="m"><p class="cr" id="d4"></p></div><div class="m"><button class="btn lbl" id="d5"></button></div></div>
+<div class="dr"><svg id="pst" viewBox="0 0 474 900" role="img"></svg></div></div></div>
+<div id="task" role="dialog" aria-modal="true" aria-label="Task" hidden></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],N=12,TOT=36,EASE='cubic-bezier(.2,.8,.2,1)',RM=matchMedia('(prefers-reduced-motion: reduce)').matches,D=x=>RM?1:x;
+const IC=['<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>','<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>','<path d="M12 3v18M5 21h14M5 7h14M7 7l-4 9a4 4 0 0 0 8 0zM17 7l-4 9a4 4 0 0 0 8 0z"/>','<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>','<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>','<path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/>','<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>','<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.500-5a2.5 2.5 0 0 1 0 5"/>','<path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.3 7 12 12l8.7-5M12 22V12"/>','<path d="M3 14v-3a9 9 0 0 1 18 0v3"/><path d="M21 19a2 2 0 0 1-2 2h-1v-6h3zM3 19a2 2 0 0 0 2 2h1v-6H3z"/>','<path d="M22 7 13.5 15.5 8.5 10.5 2 17"/><path d="M16 7h6v6"/>','<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>'];
+const PAL=[['#E9DFC8','#1F3FB0','#D2452B'],['#D8DDE8','#14213D','#D2452B'],['#EFD9C4','#D2452B','#1F3FB0'],['#E3E0D0','#1F3FB0','#141414']];
+// [EN title, HI title, EN tag, HI tag, minutes, EN text, HI text]
+const LS=[
+['FAKE|KYC|CALL','','Bank call','',3,'A caller says your account will be blocked today unless you verify. Hang up and call the number on your card.',''],
+['NEVER|SHARE|OTP','','Codes','',2,'An OTP is a key to your money. No bank, officer or company needs it from you on a call.',''],
+['NO SUCH|DIGITAL|ARREST','','Threats','',4,'There is no “digital arrest”. A caller who threatens arrest on video and demands secrecy is a scammer. Hang up and tell someone.',''],
+['TOO-GOOD|JOB|OFFER','','Jobs','',3,'Asked to pay to start work, or promised big pay for simple tasks? Real jobs do not charge you to begin.',''],
+['THE|BAD|LINK','','Links','',2,'A link in an SMS or chat asks you to log in or pay. Do not tap it. Open the official app or site yourself.',''],
+['PAYMENT|REQUEST|TRAP','','Payments','',3,'You enter your payment PIN only to send money, never to receive it. A “refund” that asks for your PIN is a trap.',''],
+['SCREEN|SHARE|TRAP','','Apps','',3,'A “helper” asks you to install a screen-sharing app. That hands them your phone. Never install apps because a caller says so.',''],
+['PRIZE|FEE|TRICK','','Prizes','',2,'You “won” a prize but must pay a fee first? Real prizes never need an upfront payment or your bank details.',''],
+['PARCEL|ON|HOLD','','Parcels','',2,'A “courier” says your parcel has a problem and asks for a fee or ID. Check with the sender, not the caller.',''],
+['FAKE|CUSTOMER|CARE','','Support','',3,'A number from a search result may be fake. Find support numbers only inside the official app or on your card.',''],
+['SURE|PROFIT|SCAM','','Money','',3,'Guaranteed high returns and a countdown timer are warning signs. Real investing never promises safe, fast profit.',''],
+['REPORT|IT|FAST','','Help','',2,'Lost money or shared a code? Call 1930 at once and report at cybercrime.gov.in. Speed matters.','']];
+// [EN description, HI description, EN what to do, HI what to do]
+const DS=[
+['A caller pretends to be from your bank and says your KYC is pending, so your account will be blocked today. They sound official, add a deadline, then ask you to ‘verify’ with a code, card detail or app. Red flags: an unexpected call, urgency, and any request for codes.','','Hang up. Call your bank on the number printed on your card or in its official app. Share no code, PIN or CVV.',''],
+['An OTP proves that you approve a payment or login. Scammers invent reasons to get it: a refund, a delivery, a prize, a ‘security check’. Whoever has the code can move your money. Red flag: anyone asking you to read out or forward a code.','','Never tell or forward an OTP, even to someone who says they are from the bank. If one arrives that you did not request, ignore it and check your account yourself.',''],
+['A caller claims to be an officer and says you are linked to a crime, then keeps you on a video call, demands secrecy and asks for money to ‘clear’ your name. There is no such thing as a ‘digital arrest’. Red flags: threats, secrecy, a video call you cannot end, and payment demands.','','Hang up and speak to a family member or friend right away. Real officers do not demand money or secrecy over a call. If you have paid, report it at once.',''],
+['A message offers easy work from home with high daily pay. After a few small tasks you are asked to deposit money to ‘unlock’ bigger earnings, and the amounts keep growing. Red flags: pay that is too good, prepaid tasks, and pressure to pay before you can withdraw.','','Do not pay to start or unlock any job. Check the company on its official website and talk to someone you trust before sharing documents or money.',''],
+['A text, chat message or email says your account is suspended, a bill is due or a delivery failed, and gives a link. The page looks real but copies your login or payment details. Red flags: urgent wording, odd web addresses, and a link you did not expect.','','Do not tap the link. Open the official app or type the website address yourself, and delete the message.',''],
+['You get a ‘payment request’, or a message saying money was sent to you by mistake, and you are asked to approve it or enter your PIN to receive it. Entering a PIN always sends money out, never in. Red flags: a PIN needed to receive money, and a ‘refund’ that needs your approval.','','Decline unknown requests and never enter your PIN to receive money. If money arrives by mistake, ask your bank to handle the return.',''],
+['A ‘support agent’ asks you to install a screen-sharing or remote-control app to fix a problem or claim a refund. Once it is on, they can see your screen, codes and banking apps, and may move money. Red flag: any caller who wants an app installed.','','Never install an app because a caller asks. If you already did, end the call, uninstall it and contact your bank from its official app.',''],
+['A message says you won a lottery, gift or lucky draw, but you must first pay a ‘tax’, ‘processing fee’ or delivery charge. The prize does not exist, and more fees follow. Red flags: a prize for a contest you never entered, and a fee to collect it.','','Ignore it. A real prize never needs money or bank details first. Block the sender and do not reply.',''],
+['A ‘courier’ says a parcel in your name is held for a wrong address, customs or illegal items, and asks for a small fee, your ID or a call to an ‘officer’. Red flags: a parcel you did not expect, threats, and payment through a link or a caller.','','Check the order with the seller or the courier’s official app. Do not pay or send ID documents to a caller.',''],
+['You search for a support number and call the first one you see. Scammers plant fake numbers in search results and online maps, then ask for card details, codes or an app install ‘to fix’ the problem. Red flag: a support number found outside the official app or your card.','','Use only the support number inside the official app, on your card or on a bill. Hang up if the agent asks for codes.',''],
+['You are added to a group, or a ‘mentor’ contacts you, promising guaranteed high returns. They show fake profits and push you to invest quickly and add more, then withdrawals fail. Red flags: guaranteed returns, countdown pressure, and unknown platforms.','','Invest only through registered, well-known channels. Never send money to a person or a link, and be wary of anyone who hurries you.',''],
+['If you shared a code, paid a scammer or lost money, act quickly: the first hours matter most. Contact your bank to block cards and accounts, keep the numbers, links and messages involved, and report the fraud. Do not feel embarrassed; careful people get fooled too.','','Call 1930, the National Cyber Crime Helpline, and report at cybercrime.gov.in. Tell your bank at once.','']];
+const TX={en:{b:'SACHET',sub:'LESSON LIBRARY',n:['LESSONS'],cls:'CLOSE',lesson:'LESSON',min:'MIN',btn:'PRACTISE THIS CALL',by:'A Sachet lesson. Fictional examples only.',foot:'A SACHET TRAINING SIMULATOR. NOTHING HERE IS REAL.',w:['STAY','ALERT'],dbr:'SACHET — LESSON LIBRARY',art:'A SACHET LESSON'}};
+let lang='en';
+const ttl=(i,l)=>LS[i][l==='hi'?1:0].split('|'),tag=(i,l)=>LS[i][l==='hi'?3:2],num=i=>String(i+1).padStart(2,'0');
+const wd=x=>[...x].reduce((a,c)=>a+(/[A-Za-z0-9]/.test(c)?.74:c===' '?.3:.58),0);function coverIn(i,l){const p=PAL[i%4],ls=ttl(i,l),fs=Math.min(104,390/Math.max(...ls.map(wd))),st=l==='hi'?1.25:1.05,t=TX[l];
+return `<rect width="474" height="900" fill="${p[0]}"/><rect x="16" y="16" width="442" height="868" fill="none" stroke="#141414" stroke-width="2"/><text x="237" y="64" text-anchor="middle" class="sm" fill="#141414">${t.art}</text><text class="sf" fill="#141414" font-size="${fs}" text-anchor="middle">${ls.map((x,k)=>`<tspan x="237" y="${165+k*fs*st}">${x}</tspan>`).join('')}</text><circle cx="237" cy="610" r="170" fill="${p[1]}"/><g transform="translate(137 510) scale(8.33)" fill="none" stroke="${p[0]}" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round">${IC[i]}</g><text x="40" y="854" class="sm" fill="#141414">${t.lesson} ${num(i)}</text>`}
+function spineIn(i,l){const p=PAL[i%4],t=ttl(i,l).join(' '),fs=Math.min(52,500/wd(t));
+return `<rect width="142" height="840" fill="${p[0]}"/><rect width="142" height="840" fill="url(#wear)"/><circle cx="71" cy="72" r="40" fill="${p[1]}"/><g transform="translate(47 48) scale(2)" fill="none" stroke="${p[0]}" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">${IC[i]}</g><text transform="translate(84 150) rotate(90)" class="sf" fill="#141414" font-size="${fs}">${t}</text><text transform="translate(42 650) rotate(90)" class="sm" font-size="18" fill="${p[2]}">${TX[l].b}</text>`}
+// ---- shelf
+const stage=$('#stage'),shelf=$('#shelf'),tapes=[],pb=$('#pb'),dEl=$('#det'),play=$('#play'),cur=$('#cur'),dot=$('#dot');
+for(let v=0;v<TOT;v++){const t=document.createElement('div');t.className='t';t.dataset.v=v;t.innerHTML='<div class="sp"></div><div class="cv"></div>';stage.append(t);tapes.push({el:t,sp:t.firstChild,cv:t.lastChild})}
+function faces(){tapes.forEach((t,v)=>{const i=v%N;t.cv.innerHTML=`<svg viewBox="0 0 474 900" preserveAspectRatio="none">${coverIn(i,lang)}</svg>`})}
+const tl=$('#tl');for(let i=0;i<N;i++){const x=i/(N-1)*100+'%';tl.insertAdjacentHTML('beforeend',`<i class="tk" style="left:${x}"></i><span class="yl" style="left:${x}">${i+1}</span>`)}
+let IH=0,H,ws,d,gap,U,XS,cyp,W=innerWidth,s=12,T=12,tiltX=0,tiltY=0,mx=W/2,my=0,cx=W/2,cy=0,hov=-1,hv='',cs='',cc=-1,dotv=0,drag=null,dragged=false,det=false,last=performance.now(),wt,ink;const lift=new Array(TOT).fill(0);
+function meas(){W=innerWidth;H=pb.offsetHeight;ws=H*142/840;d=H*474/900;gap=H*.035;U=H*(W<768?1.05:1.3);XS=[0];for(let u=2;u<=3*U;u+=2)XS.push(XS[XS.length-1]+2/(1+Math.pow((u-1)/U,1.6)));const r=shelf.getBoundingClientRect();cyp=r.top+r.height/2;play.style.left=(W/2-d/2-6)+'px';play.style.top=(cyp+.36*H)+'px';if(!cy){my=cy=cyp}}
+const rel=(v,s)=>{const r=((v-s)%TOT+TOT)%TOT;return r>=18?r-TOT:r},sm=x=>x*x*(3-2*x),B=r=>Math.abs(r)<1?(r+Math.sin(Math.PI*r)/Math.PI)/2:Math.sign(r)*.5,F=r=>r*(ws+gap)+(d-ws+1.4*gap)*B(r),scl=u=>1/(1+Math.pow(Math.abs(u)/U,1.6));
+const xsc=u=>{const a=Math.abs(u)/2,i=Math.min(Math.floor(a),XS.length-2);return Math.sign(u)*(XS[i]+(XS[i+1]-XS[i])*(a-i))},clp=(x,m)=>Math.max(-m,Math.min(m,x)),act=()=>((Math.round(s)%N)+N)%N,v0=()=>((Math.round(s)%TOT)+TOT)%TOT;
+function sw(mk,text,dir,inst){const old=[...mk.children],n=document.createElement('span');n.textContent=text;mk.append(n);if(RM||inst){old.forEach(o=>o.remove());return}
+n.animate([{transform:`translateY(${dir*105}%)`},{transform:'none'}],{duration:650,easing:EASE,fill:'both'});old.forEach(o=>{o.animate([{transform:'none'},{transform:`translateY(${-dir*105}%)`}],{duration:650,easing:EASE,fill:'both'}).onfinish=()=>o.remove()})}
+function cap(i,dir,inst){const mk=$$('.cap .mk'),o=lang==='hi'?'en':'hi';sw(mk[0],ttl(i,lang).join(' '),dir,inst);sw(mk[1],ttl(i,o).join(' '),dir,inst);sw(mk[2],`${TX[lang].lesson} ${num(i)} — ${tag(i,lang)}`,dir,inst)}
+function tick(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(pb.offsetHeight!==H||innerWidth!==W||innerHeight!==IH){IH=innerHeight;meas()}const e=k=>1-Math.exp(-k*dt);
+s=RM?T:s+(T-s)*e(drag&&drag.m?18:5.2);if(s>72){s-=36;T-=36}else if(s<-72){s+=36;T+=36}
+const sel=Math.abs(T-s)<.3&&!det,onC=sel&&Math.abs(mx-W/2)<.55*d&&Math.abs(my-cyp)<.55*H;
+tiltY+=((onC?clp((mx-W/2)/(.55*d)*8,8):clp((mx-W/2)/W*4,4))-tiltY)*e(7);tiltX+=((onC?clp(-(my-cyp)/(H/2)*5,5):0)-tiltX)*e(7);
+for(let v=0;v<TOT;v++){const t=tapes[v],r=rel(v,s),o=sm(Math.max(0,1-Math.abs(r))),u=F(r);
+const op=Math.max(0,Math.min(1,2-Math.abs(r)));if(op<.01){t.el.style.display='none';continue}t.el.style.display='';t.sp.style.opacity=t.cv.style.opacity=op;
+lift[v]+=((v===hov&&Math.abs(r)>.5?1:0)-lift[v])*(RM?1:e(12));
+const a=Math.abs(r),c=sm(Math.max(0,1-a)),x=r*d*(W<768?1:1.12),z=-Math.min(a,2)*H*.2+c*H*.1,y=-lift[v]*H*.03,ry=-90-Math.sign(r)*Math.min(1,a)*30+tiltY*c;
+t.el.style.transform=`translate3d(${x}px,${y}px,${z}px) rotateX(${tiltX*c}deg) rotateY(${ry}deg)`;
+t.cv.style.setProperty('--sh',Math.min(.5,a*.3))}
+const a=act();if(a!==cc){cap(a,Math.sign(T-s)||1,cc<0);cc=a}
+const pos=((s%N)+N)%N,tg=pos<N-.5?Math.min(pos,N-1):Math.max(pos-N,0);dotv+=(tg-dotv)*e(14);if(Math.abs(tg-dotv)>6)dotv=tg;dot.style.left=dotv/(N-1)*100+'%';
+play.style.transform=`scale(${det?0:sm(Math.max(0,1-Math.abs(T-s)*3))})`;
+cx+=(mx-cx)*e(16);cy+=(my-cy)*e(16);cur.style.transform=`translate(${cx-29}px,${cy-29}px)`;
+const st=hv?'btn':onC?'open':hov>=0&&Math.abs(rel(hov,s))>.5?'spine':'';if(st!==cs){cur.className=st;cs=st}
+requestAnimationFrame(tick)}
+// ---- detail
+const CIR=[[150,330,0],[340,600,120],[250,120,220],[90,760,300],[400,250,360],[260,860,420],[230,470,180]];
+function poster(i,full){$('#pst').setAttribute('aria-label',ttl(i,lang).join(' '));$('#pst').innerHTML=`<defs><filter id="ink" filterUnits="userSpaceOnUse" x="-300" y="-300" width="1100" height="1500"><feTurbulence type="fractalNoise" baseFrequency=".011" numOctaves="3" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="120" xChannelSelector="R" yChannelSelector="G"/></filter><mask id="mk" maskUnits="userSpaceOnUse" x="-300" y="-300" width="1100" height="1500"><g filter="url(#ink)">${CIR.map((c,k)=>`<circle id="c${k}" cx="${c[0]}" cy="${c[1]}" r="${full?720:0}" fill="#fff"/>`).join('')}</g></mask></defs><g mask="url(#mk)">${coverIn(i,lang)}</g>`}
+function fillDet(i){const t=TX[lang];$('#dh').textContent=ttl(i,lang).join(' ');$('#d2').textContent=`${t.lesson} ${num(i)} / ${tag(i,lang)} / ${LS[i][4]} ${t.min}`;const x=DS[i];$('#d3').textContent=x[lang==='hi'?1:0];$('#d4').textContent=(lang==='hi'?'':'What to do: ')+x[lang==='hi'?3:2];$('#d5').textContent=lang==='hi'?'':'TRY'}
+function inkRun(){cancelAnimationFrame(ink);const t0=performance.now(),f=n=>{const t=n-t0;let done=1;CIR.forEach((c,k)=>{const p=Math.max(0,Math.min(1,(t-520-c[2])/1250)),el=$('#c'+k);if(el)el.setAttribute('r',720*(1-Math.pow(1-p,3)));if(p<1)done=0});if(!done)ink=requestAnimationFrame(f)};ink=requestAnimationFrame(f)}
+const inset=c=>`inset(${c.top}px ${innerWidth-c.right}px ${innerHeight-c.bottom}px ${c.left}px round 3px)`;
+function openDet(){if(det)return;s=T=Math.round(T);det=true;const i=act();fillDet(i);poster(i,RM);dEl.hidden=false;
+dEl.animate([{clipPath:inset(tapes[v0()].cv.getBoundingClientRect())},{clipPath:'inset(0px round 0px)'}],{duration:D(1050),easing:'cubic-bezier(.76,0,.18,1)',fill:'forwards'});
+$$('#det .m>*').forEach((el,k)=>el.animate([{transform:'translateY(110%)'},{transform:'none'}],{duration:D(900),delay:RM?0:620+k*75,easing:EASE,fill:'backwards'}));
+if(!RM)inkRun();setTimeout(()=>$('#cls').focus(),RM?0:900)}
+function closeDet(){if(!det)return;det=false;const a=dEl.animate([{clipPath:'inset(0px round 0px)'},{clipPath:inset(tapes[v0()].cv.getBoundingClientRect())}],{duration:D(850),easing:'cubic-bezier(.76,0,.18,1)',fill:'forwards'});a.onfinish=()=>{dEl.hidden=true;dEl.getAnimations().forEach(x=>x.cancel())}}
+// ---- language
+function ui(){const t=TX[lang];document.documentElement.lang=lang;$('#brand').textContent=t.b;$('#sub').textContent=t.sub;$('#cls').textContent=t.cls;$('#dbr').textContent=t.dbr;$('#f0').textContent=t.foot;$('#k0').textContent=t.w[0];$('#k1').textContent=t.w[1];$$('.lg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang))}
+function setLang(l){if(l===lang)return;lang=l;ui();faces();if(cc>=0)cap(cc,1);if(det){fillDet(act());poster(act(),true)}}
+// ---- input
+const go=n=>{if(!det)T=Math.round(T)+n};
+$('#pv').onclick=()=>go(-1);$('#nx').onclick=()=>go(1);play.onclick=openDet;$('#cls').onclick=closeDet;$$('a[href="#"]').forEach(a=>a.onclick=e=>e.preventDefault());
+addEventListener('keydown',e=>{if(e.key==='Escape')closeDet();else if(det)return;else if(e.key==='ArrowLeft')go(-1);else if(e.key==='ArrowRight')go(1);else if(e.key==='Enter'&&!e.target.closest('a,button'))openDet()});
+addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;const t=e.target.closest&&e.target.closest('.t');hov=t?+t.dataset.v:-1;hv=e.target.closest&&e.target.closest('a,button,#tl')?'1':'';
+if(drag){const dx=e.clientX-drag.x;if(Math.abs(dx)>5)drag.m=true;if(drag.m)T=drag.T0-dx/(ws+gap)}});
+shelf.addEventListener('pointerdown',e=>{if(!det)drag={x:e.clientX,T0:T,m:false}});
+addEventListener('pointerup',()=>{if(drag&&drag.m){T=Math.round(T);dragged=true}drag=null});addEventListener('pointercancel',()=>{drag=null});
+shelf.addEventListener('click',e=>{if(dragged){dragged=false;return}const t=e.target.closest('.t');if(!t||det)return;const r=rel(+t.dataset.v,s);if(Math.abs(r)<.5&&Math.abs(T-s)<.3)openDet();else T=Math.round(s+r)});
+addEventListener('wheel',e=>{if(det)return;const dd=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;T+=dd/(ws+gap)*.5;clearTimeout(wt);wt=setTimeout(()=>T=Math.round(T),160)},{passive:true});
+tl.addEventListener('click',e=>{const r=tl.getBoundingClientRect(),i=Math.round(clp((e.clientX-r.left)/r.width,.5+.5)*(N-1)),c=act();let dl=i-c;dl=((dl+6)%N+N)%N-6;T=Math.round(s)+dl});
+addEventListener('resize',meas);if(window.visualViewport)visualViewport.addEventListener('resize',meas);
+// ---- voice task: every lesson opens a scripted scam call (voice + captions, EN/HI)
+const TK=[
+['Hello sir, good morning. This is Rahul from the bank’s KYC team. There is a small problem with your account, sir.','','Your KYC is pending, so the account will get blocked today. Just tell me the code that came on your phone, I will fix it.','','Sir, I am only trying to help you. If I block it now you will face a lot of trouble. Just the code, sir, quickly.',''],
+['Hello sir, I am calling about your refund. It is approved, but one small step is pending.','','A code just came to your phone. Please read it out and I will release the money to you.','','Sir, the refund will expire in two minutes. Just read the code, otherwise the money goes back.',''],
+['This is Inspector Rahul Verma speaking. Listen to me carefully. A parcel in your name was caught with illegal items.','','To clear your name I need your full name, date of birth and ID number right now. And please, do not tell anyone about this call.','','Please do not disconnect the call. If you do, the case will only get worse. Give me the details now.',''],
+['Hi, am I speaking with the candidate? Congratulations, you are selected for the work-from-home job.','','To start, I need your full name, phone number and bank account number, so I can send your daily pay.','','Many people are waiting for this seat, so please share the details now, or I will give it to the next person.',''],
+['Hello sir, I sent you a message with a link about your account. Did you see it? It is urgent.','','Please open the link and enter your login and password. Or just tell me your password, I will do it for you.','','Sir, the account will be suspended in ten minutes. Just tell me your password, I will do it for you.',''],
+['Hello sir, sorry sir, I sent some money to your number by mistake. Can you please help me?','','I am sending a request now. Please approve it and tell me your PIN, so I can check it went through.','','Sir, it is my salary money, please. Just tell me the PIN and I will return everything myself.',''],
+['Hello, this is Rahul from tech support. We noticed a virus on your phone, sir. Don’t worry, I will fix it.','','Please install the support app I tell you, and read me the nine-digit code it shows.','','Sir, the virus is stealing your photos right now. Quickly install it and read me the code.',''],
+['Congratulations, sir! You have won a big prize in our lucky draw. Isn’t that wonderful?','','To send the prize I just need your full name, address and the card number for a small delivery fee.','','Sir, the draw closes today. If I do not get your details now, the prize goes to someone else.',''],
+['Hello, I am calling from the courier office. There is a parcel in your name, and it is held at our centre.','','There is a small clearance fee. Please give me your card number and the code that comes to your phone.','','Sir, if the fee is not paid today the parcel will be sent back. Please share the card number now.',''],
+['Hello sir, this is customer care, calling you back about the problem you reported with your card.','','Okay sir, I can fix that. First I need your card number and the code that just came to your phone.','','Sir, without it I cannot solve your problem. Please read the card number and the code now.',''],
+['Hi sir, I am Rahul, your investment mentor. Many people made good money with our plan this week.','','To open your account I need your PAN number, bank details and the code on your phone. Your profit is guaranteed.','','Sir, today is the last day for this offer. Share your details now and double your money.',''],
+['Hello sir, I heard you lost money to a fraud. Don’t worry, I can get all of it back for you.','','I only need your account number, your ID and the code on your phone to start the recovery.','','Sir, the first hours matter. Give me the details now, otherwise the money is gone forever.','']];
+const TT={en:{strip:'PRACTICE CALL — nothing here is real. Nothing you choose is saved or sent.',name:'Rahul',cid:'Unknown number · +91 00000 00000',ring:'Incoming call…',ans:'Answer',dec:'Decline',spk:'Speaking…',lis:'Waiting for your reply…',hang:'End call',bad:'YOU GOT SCAMMED',gave:'You handed over your',gave2:'A real scammer would now use it against you.',ok:'YOU STAYED SAFE',okp:'You shared nothing and stayed in control. Hanging up or checking on your own is the right move.',todo:'What to do:',again:'TRY AGAIN',close:'CLOSE',you:'You',go:'Okay… go on, I’m listening.',who:'Wait, who exactly are you? Which office?',no:'No, I won’t share that.',think:'Hmm… let me think about it.',fam:'Let me ask my family first.',q:'Yes sir, I am Rahul from the official team. Don’t worry, everything is genuine.',stall:'Sir? Hello? Are you there? Please sir, don’t waste time.',famr:'No, no, sir! Don’t tell anyone, this is confidential. Please, just do as I say.',last:'Sir, this is your last chance. After this I cannot help you. Just give me the details now.',cl:'Okay sir… as you wish. Have a good day.',thx:'Perfect, thank you sir. That is all I needed.'}};
+// [what you say if you give in, safe reply, what was handed over]
+const TG=[
+['Okay, the code that came is 4 8 2 1.','I’ll hang up and call the bank on the number on my card.','OTP'],
+['Okay, the code is 5 5 0 9.','I’ll check my refund in the official app, not on a call.','OTP'],
+['Okay, I’ll give you my full name and date of birth.','Real officers don’t do this. I’m hanging up and telling my family.','ID details'],
+['Okay, I’ll share my bank account number.','I’ll check this company on its official website first.','bank account number'],
+['Okay, my password is sunshine12.','I won’t tap links. I’ll open the official app myself.','password'],
+['Okay, my PIN is 2 4 6 8.','I’ll never enter a PIN to receive money. I’m declining.','PIN'],
+['Okay, the code on the screen is 3 1 7 4 0 9 2 5 8.','I won’t install any app. I’m ending this call.','screen-share code'],
+['Okay, my card number is 1 2 3 4 5 6 7 8 9 0 1 2.','I never entered any draw. I won’t pay for a prize.','card number'],
+['Okay, my card number is 1 2 3 4 5 6 7 8 9 0 1 2.','I’ll check the parcel in the seller’s own app instead.','card number'],
+['Okay, my card number is 1 2 3 4 5 6 7 8 9 0 1 2.','I’ll find customer care inside the official app, thanks.','card details'],
+['Okay, my PAN is A B C D E 1 2 3 4 F.','Guaranteed returns are a red flag. I’m not investing.','PAN and bank details'],
+['Okay, my account number is 1 2 3 4 5 6 7 8 9 0.','I’ll report this to the official helpline instead.','account number']];
+const tk=$('#task'),T2=()=>TT.en,sp=()=>window.speechSynthesis,box=()=>tk.querySelector('.tk2'),line=k=>TK[K.i][k*2],mm2=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');let K=null,ac,rt,tmr;
+if(sp()){sp().getVoices();sp().onvoiceschanged=()=>sp().getVoices()}
+function ring(on){if(rt){clearInterval(rt);rt=0}if(!on)return;
+try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.resume)ac.resume();const beep=()=>{const t=ac.currentTime;[0,.45].forEach(o=>{const g=ac.createGain(),x=ac.createOscillator(),y=ac.createOscillator();x.frequency.value=440;y.frequency.value=480;g.gain.setValueAtTime(0,t+o);g.gain.linearRampToValueAtTime(.12,t+o+.02);g.gain.setValueAtTime(.12,t+o+.35);g.gain.linearRampToValueAtTime(0,t+o+.4);x.connect(g);y.connect(g);g.connect(ac.destination);x.start(t+o);y.start(t+o);x.stop(t+o+.42);y.stop(t+o+.42)})};beep();rt=setInterval(beep,2400)}catch(e){}
+if(navigator.vibrate)navigator.vibrate([400,200,400])}
+let hs;function hiss(on){try{if(hs){hs.stop();hs=null}if(!on)return;ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.resume)ac.resume();const n=ac.sampleRate*2,b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=b;s.loop=true;f.type='bandpass';f.frequency.value=1800;f.Q.value=.4;g.gain.value=.012;s.connect(f);f.connect(g);g.connect(ac.destination);s.start();hs=s}catch(e){}}
+function voice(){const v=sp()?sp().getVoices():[];if(!v.length)return null;const sc=x=>{const l=x.lang.toLowerCase().replace('_','-'),n=x.name;return(l==='en-in'?6:l.startsWith('en')?1:-9)+(/natural|neural|online/i.test(n)?5:0)+(/google/i.test(n)?2:0)+((/prabhat|ravi|rishi|madhur|male/i.test(n)&&!/female/i.test(n))?3:0)},b=v.slice().sort((x,y)=>sc(y)-sc(x))[0];return sc(b)<0?null:b}
+function talking(on){const b=box();if(b)b.classList.toggle('spk',on);const w=$('#tw');if(w)w.classList.toggle('on',on)}
+const FIL=['Uh,','See sir,','Actually,','Listen sir,','Okay okay,','Hmm,'],UT=[];
+const note=()=>{const e=$('#nv');if(e)e.textContent='Can’t hear the caller? Turn up your volume, or try Chrome or Edge. His lines are shown on screen.'};
+function say(txt,fast,done){talking(true);const fin=()=>{talking(false);if(done)done()};
+if(!sp()){note();setTimeout(()=>{if(K&&!K.dead)fin()},Math.min(6000,60*txt.length));return}
+if(sp().speaking||sp().pending)sp().cancel();
+const parts=[],st=K?K.st:0;(txt.match(/[^.?!…,]+[.?!…,]*/g)||[txt]).forEach(x=>{x=x.trim();if(parts.length&&x.split(/\s+/).length<=2)parts[parts.length-1]+=' '+x;else parts.push(x)});let i=0;
+const one=(t,end,last,retry)=>{const u=new SpeechSynthesisUtterance(t),vc=retry?null:voice(),r=(Math.random()-.5)*.1,p=(Math.random()-.5)*.12;let started=false,over=false,w0,wd;
+UT.push(u);if(UT.length>8)UT.shift();if(vc){u.voice=vc;u.lang=vc.lang}
+u.rate=(fast?.95:.86)+st*.015+r-(last?.04:0)+(end==='!'?.04:0);u.pitch=(end==='?'?1.05:.93)+st*.015+p-(last?.04:0)+(end==='!'?.04:0);u.volume=.88+Math.random()*.12;
+const next=()=>{if(over)return;over=true;clearTimeout(w0);clearTimeout(wd);setTimeout(nx,end===','?110+Math.random()*110:end==='…'?520+Math.random()*320:300+Math.random()*320)};
+u.onstart=()=>{started=true};u.onend=u.onerror=next;
+w0=setTimeout(()=>{if(started||over)return;over=true;clearTimeout(wd);sp().cancel();if(!retry)one(t,end,last,true);else{note();over=false;next()}},2500);
+wd=setTimeout(next,Math.max(3000,170*t.length));sp().speak(u)};
+const nx=()=>{if(!K||K.dead)return;if(i>=parts.length)return fin();const last=i===parts.length-1,raw=parts[i++].trim(),end=raw.slice(-1);let t=raw.replace(/[,.…]+$/,'');if(!t)return nx();
+if(i>1&&t.length>14&&Math.random()<.28)t=FIL[Math.random()*FIL.length|0]+' '+t.charAt(0).toLowerCase()+t.slice(1);
+one(t,end,last,false)};nx()}
+function caller(txt,fast,after){K.busy=true;$('#cap').textContent=txt;$('#ch').innerHTML='';$('#st').textContent=T2().spk;say(txt,fast,()=>{if(!K||K.dead)return;$('#st').textContent=T2().lis;after()})}
+function showCh(){const t=T2(),g=TG[K.i],O={go:[t.go],who:[t.who],ver:[g[1]],give:[g[0]],no:[t.no],think:[t.think],fam:[t.fam]},S=[['go','who','ver'],['give','who','no','think'],['give','fam','ver'],['give','no']][K.st],ch=$('#ch');ch.innerHTML='';
+S.sort(()=>Math.random()-.5).forEach(k=>{const b=document.createElement('button');b.textContent=O[k][0];b.onclick=()=>pick(k,O[k][0]);ch.append(b)});K.busy=false}
+function pick(k,txt){if(!K||K.busy||K.dead)return;const t=T2();$('#you').textContent=t.you+': “'+txt+'”';$('#ch').innerHTML='';
+if(k==='give')return caller(t.thx,false,()=>end('scam'));
+if(k==='ver'||k==='no')return caller(t.cl,false,()=>end('safe'));
+const pre=k==='who'?t.q+' ':k==='think'?t.stall+' ':k==='fam'?t.famr+' ':'';K.st++;caller(pre+(K.st===3?t.last:line(K.st)),K.st>=2,showCh)}
+function openTask(i){K={i,st:0,dead:false,busy:true,sec:0};const t=T2();tk.hidden=false;
+tk.innerHTML=`<div class='tk2 rn'><div class='ts'>${t.strip}</div><div class='res'><div class='cid'>${t.cid}</div><div class='av2'><i></i><i></i><b>R</b></div><h3 style='font-size:26px'>${t.name}</h3><p class='mu'>${t.ring}</p><p class='mu'>Turn your volume up, then tap Answer.</p><div style='display:flex;gap:16px;margin-top:10px'><button class='tr wd' style='background:#D2452B' id='tdc'>${t.dec}</button><button class='tr wd' style='background:var(--cobalt)' id='tan'>${t.ans}</button></div></div></div>`;
+ring(true);$('#tdc').onclick=closeTask;$('#tan').onclick=answer;$('#tan').focus()}
+function answer(){ring(false);hiss(true);const b=box(),t=T2();b.classList.remove('rn');
+b.innerHTML=`<div class='ts'>${t.strip}</div><div class='cl'><div class='cid'>${t.cid}</div><div class='av2'><i></i><i></i><b>R</b></div><h3 style='margin:0;font-size:24px'>${t.name}</h3><div class='tm' id='tm'>00:00</div><div class='cid' id='st'></div><div class='mu' id='nv'></div><div class='tw' id='tw'>${'<i></i>'.repeat(18)}</div><div class='cap2' id='cap' aria-live='polite'></div><div class='you' id='you'></div><div class='chs' id='ch'></div><button class='hg' id='thu' aria-label='${t.hang}'><svg width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72'/><path d='M2 2l20 20'/></svg></button></div>`;
+tmr=setInterval(()=>{if(K&&!K.dead){K.sec++;const e=$('#tm');if(e)e.textContent=mm2(K.sec)}},1000);$('#thu').onclick=()=>end('safe');caller(line(0),false,showCh)}
+function end(r){if(!K||K.dead)return;K.dead=true;clearInterval(tmr);hiss(false);if(sp())sp().cancel();const t=T2(),bad=r==='scam',i=K.i,x=DS[i][2];
+box().classList.remove('spk');box().innerHTML=`<div class='ts'>${t.strip}</div><div class='res ${bad?'bad':'ok'}'><h3>${bad?t.bad:t.ok}</h3><p>${bad?t.gave+' '+TG[i][2]+'. '+t.gave2:t.okp}</p><p class='cr'><b>${t.todo}</b> ${x}</p><div style='display:flex;gap:10px;flex-wrap:wrap;justify-content:center'><button class='btn lbl' id='trt'>${t.again}</button><button class='btn lbl' id='tcl'>${t.close}</button></div></div>`;
+$('#trt').onclick=()=>openTask(i);$('#tcl').onclick=closeTask;$('#tcl').focus()}
+function closeTask(){if(K)K.dead=true;clearInterval(tmr);ring(false);hiss(false);if(sp())sp().cancel();tk.hidden=true;tk.innerHTML='';K=null;const b=$('#d5');if(b)b.focus()}
+$('#d5').onclick=()=>openTask(act());
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!tk.hidden){closeTask();e.stopImmediatePropagation()}},true);
+meas();ui();faces();requestAnimationFrame(tick);
+</script></body></html>
